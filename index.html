@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Beige Clock</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:transparent;
+    font-family:Inter,Arial,sans-serif;
+}
+
+.clock{
+    background:#F5F1E8;
+    color:#4A423A;
+    padding:22px 42px;
+    border-radius:18px;
+    font-size:46px;
+    font-weight:800;
+    letter-spacing:2px;
+    box-shadow:0 8px 22px rgba(0,0,0,.08);
+    user-select:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock" id="clock">00:00:00</div>
+
+<script>
+function updateClock(){
+    const now = new Date();
+
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+
+    document.getElementById("clock").textContent =
+        `${h}:${m}:${s}`;
+}
+
+updateClock();
+setInterval(updateClock,1000);
+</script>
+
+</body>
+</html>
